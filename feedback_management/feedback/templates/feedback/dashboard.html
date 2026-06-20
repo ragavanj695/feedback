@@ -1,0 +1,90 @@
+{% extends "feedback/base.html" %}
+
+{% block title %}Dashboard — Feedback Desk{% endblock %}
+
+{% block content %}
+<div class="section-head rise-in">
+  <div>
+    <span class="eyebrow">Control desk</span>
+    <h1 style="margin-top:8px;">Today's board</h1>
+  </div>
+  <a href="{% url 'feedback:list' %}" class="btn btn-ghost">View all tickets →</a>
+</div>
+
+<div class="stat-row rise-in">
+  <div class="stat-stub accent">
+    <div class="stat-label">Total tickets</div>
+    <div class="stat-value"><span data-countup="{{ total }}">0</span></div>
+  </div>
+  <div class="stat-stub">
+    <div class="stat-label">New</div>
+    <div class="stat-value"><span data-countup="{{ new_count }}">0</span></div>
+  </div>
+  <div class="stat-stub amber">
+    <div class="stat-label">In progress</div>
+    <div class="stat-value"><span data-countup="{{ in_progress_count }}">0</span></div>
+  </div>
+  <div class="stat-stub good">
+    <div class="stat-label">Avg rating</div>
+    <div class="stat-value"><span data-countup="{{ avg_rating }}">0</span><span class="unit">/ 5</span></div>
+  </div>
+</div>
+
+<div class="grid-2 rise-in">
+  <div class="board">
+    <h3>By category</h3>
+    {% if by_category %}
+      {% for row in by_category %}
+        <div class="bar-row">
+          <span>{{ row.label }}</span>
+          <div class="bar-track"><div class="bar-fill" data-width="{{ row.pct }}%"></div></div>
+          <span class="bar-count">{{ row.count }}</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No tickets yet — once feedback comes in, it'll show up here.</p>
+    {% endif %}
+  </div>
+
+  <div class="board">
+    <h3>By rating</h3>
+    {% for row in rating_breakdown %}
+      <div class="bar-row">
+        <span>{{ row.label }}</span>
+        <div class="bar-track"><div class="bar-fill" data-width="{{ row.pct }}%"></div></div>
+        <span class="bar-count">{{ row.count }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="section-head" style="margin-top:36px;">
+  <h2>Latest tickets</h2>
+</div>
+
+<div class="ticket-list">
+  {% for feedback in recent %}
+    <a href="{% url 'feedback:detail' feedback.pk %}" class="ticket rise-in" style="text-decoration:none; color:inherit;">
+      <div class="ticket-stub">
+        <span class="ticket-id mono">{{ feedback.ticket_id }}</span>
+        <span class="badge badge-cat">{{ feedback.get_category_display }}</span>
+        <span class="ticket-date">{{ feedback.created_at|date:"M j, Y" }}</span>
+      </div>
+      <div class="ticket-perf"></div>
+      <div class="ticket-body">
+        <p class="ticket-subject">{{ feedback.subject }}</p>
+        <p class="ticket-snippet">{{ feedback.message }}</p>
+        <div class="ticket-meta">
+          <span class="badge badge-status-{{ feedback.status }}">{{ feedback.get_status_display }}</span>
+          <span class="ticket-from">{{ feedback.name }}</span>
+        </div>
+      </div>
+    </a>
+  {% empty %}
+    <div class="empty-state">
+      <h3>No tickets yet</h3>
+      <p>Once someone submits feedback, it'll land right here.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

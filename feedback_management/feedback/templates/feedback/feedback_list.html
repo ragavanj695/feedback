@@ -1,0 +1,76 @@
+{% extends "feedback/base.html" %}
+
+{% block title %}Tickets — Feedback Desk{% endblock %}
+
+{% block content %}
+<div class="section-head rise-in">
+  <div>
+    <span class="eyebrow">{{ total_matching }} matching</span>
+    <h1 style="margin-top:8px;">All tickets</h1>
+  </div>
+</div>
+
+<form method="get" class="filter-bar rise-in">
+  <div class="field">
+    <label for="{{ filter_form.q.id_for_label }}">Search</label>
+    {{ filter_form.q }}
+  </div>
+  <div class="field">
+    <label for="{{ filter_form.category.id_for_label }}">Category</label>
+    {{ filter_form.category }}
+  </div>
+  <div class="field">
+    <label for="{{ filter_form.status.id_for_label }}">Status</label>
+    {{ filter_form.status }}
+  </div>
+  <div class="field">
+    <label for="{{ filter_form.rating.id_for_label }}">Rating</label>
+    {{ filter_form.rating }}
+  </div>
+  <button type="submit" class="btn btn-dark">Filter</button>
+</form>
+
+<div class="ticket-list">
+  {% for feedback in page_obj %}
+    <a href="{% url 'feedback:detail' feedback.pk %}" class="ticket rise-in" style="text-decoration:none; color:inherit;">
+      <div class="ticket-stub">
+        <span class="ticket-id mono">{{ feedback.ticket_id }}</span>
+        <span class="badge badge-cat">{{ feedback.get_category_display }}</span>
+        <span class="ticket-date">{{ feedback.created_at|date:"M j, Y" }}</span>
+      </div>
+      <div class="ticket-perf"></div>
+      <div class="ticket-body">
+        <p class="ticket-subject">{{ feedback.subject }}</p>
+        <p class="ticket-snippet">{{ feedback.message }}</p>
+        <div class="ticket-meta">
+          <span class="badge badge-status-{{ feedback.status }}">{{ feedback.get_status_display }}</span>
+          <span class="ticket-from">{{ feedback.name }} · {{ feedback.email }}</span>
+        </div>
+      </div>
+    </a>
+  {% empty %}
+    <div class="empty-state">
+      <h3>No tickets match those filters</h3>
+      <p>Try clearing a filter or searching a different term.</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}
+      <a href="?{% if filter_form.q.value %}q={{ filter_form.q.value }}&{% endif %}{% if filter_form.category.value %}category={{ filter_form.category.value }}&{% endif %}{% if filter_form.status.value %}status={{ filter_form.status.value }}&{% endif %}{% if filter_form.rating.value %}rating={{ filter_form.rating.value }}&{% endif %}page={{ page_obj.previous_page_number }}">← Prev</a>
+    {% endif %}
+    {% for num in page_obj.paginator.page_range %}
+      {% if num == page_obj.number %}
+        <span class="current">{{ num }}</span>
+      {% else %}
+        <a href="?{% if filter_form.q.value %}q={{ filter_form.q.value }}&{% endif %}{% if filter_form.category.value %}category={{ filter_form.category.value }}&{% endif %}{% if filter_form.status.value %}status={{ filter_form.status.value }}&{% endif %}{% if filter_form.rating.value %}rating={{ filter_form.rating.value }}&{% endif %}page={{ num }}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+      <a href="?{% if filter_form.q.value %}q={{ filter_form.q.value }}&{% endif %}{% if filter_form.category.value %}category={{ filter_form.category.value }}&{% endif %}{% if filter_form.status.value %}status={{ filter_form.status.value }}&{% endif %}{% if filter_form.rating.value %}rating={{ filter_form.rating.value }}&{% endif %}page={{ page_obj.next_page_number }}">Next →</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

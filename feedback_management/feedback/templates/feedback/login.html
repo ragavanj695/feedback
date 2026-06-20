@@ -1,0 +1,32 @@
+{% extends "feedback/base.html" %}
+
+{% block title %}Staff sign in — Feedback Desk{% endblock %}
+
+{% block content %}
+<div class="login-shell rise-in">
+  <div class="form-ticket">
+    <span class="eyebrow">Staff only</span>
+    <h2 style="margin-top:10px;">Sign in to the desk</h2>
+    <p style="margin-bottom:24px;">Triage tickets, respond to feedback, and track trends.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username }}
+      </div>
+      <div class="field">
+        <label for="{{ form.password.id_for_label }}">Password</label>
+        {{ form.password }}
+      </div>
+      {% if form.errors %}
+        <p class="field-error">Your username and password didn't match. Try again.</p>
+      {% endif %}
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+    </form>
+  </div>
+</div>
+{% endblock %}

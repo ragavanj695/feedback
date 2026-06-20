@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Feedback Desk{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'feedback/css/style.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="{% url 'feedback:submit' %}" class="brand" style="text-decoration:none;">
+        <span class="brand-mark">FB</span>
+        Feedback Desk
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links">
+        <a href="{% url 'feedback:submit' %}" class="{% if request.resolver_match.url_name == 'submit' %}active{% endif %}">Submit feedback</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'feedback:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+          <a href="{% url 'feedback:list' %}" class="{% if request.resolver_match.url_name == 'list' %}active{% endif %}">Tickets</a>
+          <form action="{% url 'logout' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" style="background:none; border:none; font:inherit; cursor:pointer;">Sign out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Staff sign in</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" data-autodismiss>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Feedback Desk — every ticket read, every voice logged.</div>
+  </footer>
+
+  <script src="{% static 'feedback/js/script.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,68 @@
+{% extends "feedback/base.html" %}
+
+{% block title %}Submit Feedback — Feedback Desk{% endblock %}
+
+{% block content %}
+<div class="hero rise-in">
+  <div class="hero-copy">
+    <span class="eyebrow">Open a ticket</span>
+    <h1>Tell us what's on your mind.</h1>
+    <p class="lede">Bug, idea, complaint, or compliment — every ticket gets a number, a read, and a real response from our team. No form letters, no black hole.</p>
+
+    <div class="hero-stamp">★ Average read time: under 1 business day</div>
+  </div>
+
+  <div class="form-ticket">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="field">
+        <label for="{{ form.name.id_for_label }}">Your name</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.category.id_for_label }}">Category</label>
+        {{ form.category }}
+        {{ form.category.errors }}
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="field">
+        <label for="{{ form.subject.id_for_label }}">Subject</label>
+        {{ form.subject }}
+        {{ form.subject.errors }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.message.id_for_label }}">Your feedback</label>
+        {{ form.message }}
+        {{ form.message.errors }}
+      </div>
+
+      <div class="field">
+        <label>{{ form.rating.label }}</label>
+        <ul class="rating-picker">
+          {% for radio in form.rating %}
+            <li>{{ radio }}</li>
+          {% endfor %}
+        </ul>
+        {{ form.rating.errors }}
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Submit ticket</button>
+        <span class="field-hint">We'll send a copy of your ticket number to your email.</span>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

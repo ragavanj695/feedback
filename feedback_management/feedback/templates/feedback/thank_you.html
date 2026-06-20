@@ -1,0 +1,24 @@
+{% extends "feedback/base.html" %}
+
+{% block title %}Ticket received — Feedback Desk{% endblock %}
+
+{% block content %}
+<div class="wrap" style="max-width:640px; margin:0 auto;">
+  <div class="ticket rise-in" style="grid-template-columns: 1fr;">
+    <div class="ticket-body" style="padding:40px 36px;">
+      <span class="eyebrow">Ticket logged</span>
+      <h1 style="margin-top:10px;">Got it, {{ feedback.name }}.</h1>
+      <p>Your ticket <strong class="mono">{{ feedback.ticket_id }}</strong> is in the queue under <span class="badge badge-cat">{{ feedback.get_category_display }}</span>. We'll follow up at <strong>{{ feedback.email }}</strong> once someone on the team has read it.</p>
+
+      <div class="response-box" style="margin-top:18px;">
+        <div class="field-label" style="margin-bottom:8px;">Subject</div>
+        <p style="margin:0; color:var(--ink); font-weight:600;">{{ feedback.subject }}</p>
+      </div>
+
+      <div class="form-actions" style="margin-top:28px;">
+        <a href="{% url 'feedback:submit' %}" class="btn btn-dark">Submit another</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

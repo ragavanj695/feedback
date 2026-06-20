@@ -1,0 +1,55 @@
+{% extends "feedback/base.html" %}
+
+{% block title %}{{ feedback.ticket_id }} — Feedback Desk{% endblock %}
+
+{% block content %}
+<div class="rise-in" style="max-width:760px; margin:0 auto;">
+  <a href="{% url 'feedback:list' %}" class="btn-ghost btn btn-sm" style="margin-bottom:18px; display:inline-flex;">← Back to tickets</a>
+
+  <div class="detail-card">
+    <div class="detail-head">
+      <div>
+        <span class="ticket-id mono">{{ feedback.ticket_id }}</span>
+        <h2 style="margin-top:6px;">{{ feedback.subject }}</h2>
+        <div class="ticket-meta" style="margin-top:10px;">
+          <span class="badge badge-cat">{{ feedback.get_category_display }}</span>
+          <span class="badge badge-status-{{ feedback.status }}">{{ feedback.get_status_display }}</span>
+          <span class="ticket-from">Opened {{ feedback.created_at|date:"M j, Y, P" }}</span>
+        </div>
+      </div>
+      <div class="dial dial-lg" data-rating="{{ feedback.rating }}">
+        <div class="dial-inner">{{ feedback.rating }}/5</div>
+      </div>
+    </div>
+
+    <div class="detail-body">
+      <div class="label-row">
+        <div class="field-label">From</div>
+        <div class="value">{{ feedback.name }} &middot; <a href="mailto:{{ feedback.email }}">{{ feedback.email }}</a></div>
+      </div>
+
+      <div class="label-row">
+        <div class="field-label">Message</div>
+        <div class="value" style="white-space:pre-line;">{{ feedback.message }}</div>
+      </div>
+
+      {% if feedback.admin_response %}
+        <div class="label-row">
+          <div class="field-label">Staff response</div>
+          <div class="response-box">{{ feedback.admin_response|linebreaks }}</div>
+        </div>
+      {% endif %}
+
+      <div class="label-row" style="margin-bottom:0;">
+        <div class="field-label">Last updated</div>
+        <div class="value mono" style="font-size:0.85rem; color:var(--ink-faint);">{{ feedback.updated_at|date:"M j, Y, P" }}</div>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <a href="{% url 'feedback:edit' feedback.pk %}" class="btn btn-primary">Respond / update status</a>
+      <a href="{% url 'feedback:delete' feedback.pk %}" class="btn btn-danger">Delete ticket</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

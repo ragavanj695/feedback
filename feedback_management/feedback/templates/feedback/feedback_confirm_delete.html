@@ -1,0 +1,21 @@
+{% extends "feedback/base.html" %}
+
+{% block title %}Delete — {{ feedback.ticket_id }}{% endblock %}
+
+{% block content %}
+<div class="rise-in" style="max-width:540px; margin:60px auto 0;">
+  <div class="form-ticket" style="text-align:center;">
+    <span class="eyebrow" style="color:var(--warn);">Permanent action</span>
+    <h2 style="margin-top:10px;">Delete {{ feedback.ticket_id }}?</h2>
+    <p>This removes "{{ feedback.subject }}" from {{ feedback.name }} for good. There's no undo.</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-actions" style="justify-content:center; margin-top:20px;">
+        <button type="submit" class="btn btn-danger">Yes, delete it</button>
+        <a href="{% url 'feedback:detail' feedback.pk %}" class="btn btn-ghost">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
